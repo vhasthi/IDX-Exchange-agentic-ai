@@ -9,16 +9,23 @@
     "market": "tsx src/marketCli.ts",
     "semantic": "tsx src/semanticCli.ts",
     "embed": "tsx src/embedCli.ts",
+    "recommend": "tsx src/recommendCli.ts",
+    "agent": "tsx src/agentCli.ts",
+    "rag": "tsx src/ragCli.ts",
+    "rag-index": "tsx src/ragIndexCli.ts",
+    "email": "tsx src/emailCli.ts",
     "test": "tsx --test test/*.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "dotenv": "^18.0.6",
     "mysql2": "^3.24.5",
+    "nodemailer": "^10.6.7",
     "openai": "^7.31.0"
   },
   "devDependencies": {
     "@types/node": "^26.6.4",
+    "@types/nodemailer": "^8.0.2",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
   }

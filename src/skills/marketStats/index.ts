@@ -75,7 +75,11 @@ export function parseMarketQuery(query: string) {
   else if (/days on (the )?market|\bdom\b|how (fast|quickly|long)/.test(q)) focus = "daysOnMarket";
   else if (/list[- ]to[- ](close|sale)|sale[- ]to[- ]list|over (asking|list)|under (asking|list)/.test(q)) focus = "listToClose";
   else if (/\binventory\b|months? of supply|how many (homes|listings)/.test(q)) focus = "inventory";
-  else if (/\btrends?\b|month over month|year over year|\bmom\b|\byoy\b|over time/.test(q)) focus = "trend";
+  else if (
+    /\btrends?\b|month over month|year over year|\bmom\b|\byoy\b|over time|\b(rising|falling|increasing|decreasing|dropping|climbing|going (up|down)|appreciat\w*)\b/.test(q)
+  ) {
+    focus = "trend";
+  }
   else if (/\b(average|median|typical|avg)\b.*\bprice\b|\bhome (prices|values)\b|\bwhat do homes (cost|sell for)/.test(q)) focus = "price";
 
   return { city, zip, type: parsed.type, months: parseMonths(query), groupBy, focus };

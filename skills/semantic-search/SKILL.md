@@ -15,8 +15,11 @@ project lives two folders up from this skill; credentials come from its `.env`.
 Pass the user's description as-is:
 
 ```bash
-npm --prefix {baseDir}/../.. run --silent semantic -- --json "charming craftsman with mountain views and character"
+npm --prefix {baseDir}/../.. run --silent semantic -- --json --user "<user id>" "charming craftsman with mountain views and character"
 ```
+
+Use the same `--user` as the idx-agent skill (on WhatsApp, the sender's ID), so a
+follow-up like "show me more like the first one" refers to these results.
 
 Hard facts in the text (city, "under $1.5M", "3 bedroom", "condo", "with a pool")
 are applied as filters first, then the remaining listings are ranked by meaning.
